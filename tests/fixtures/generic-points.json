@@ -1,0 +1,8 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "id": "osm-1", "geometry": { "type": "Point", "coordinates": [12.6752, 50.7448] }, "properties": { "lamp_type": "standard", "name": "Laterne Markt" } },
+    { "type": "Feature", "id": "osm-2", "geometry": { "type": "Point", "coordinates": [12.6755, 50.7449] }, "properties": { "lamp_type": "gas_lantern" } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [12.6758, 50.7450] }, "properties": null }
+  ]
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0F172A" />
+    <meta name="description" content="Straßenlaternen per GPS erfassen – offline, ohne Server, Export als GeoJSON." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Laternen" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>StreetLight Mapper</title>
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="topbar">
+        <button id="gps-btn" class="gps-chip" type="button" aria-pressed="false" data-state="off" data-testid="gps-status" title="GPS starten/stoppen">
+          <span class="dot" aria-hidden="true"></span><span id="gps-text">GPS aus</span>
+        </button>
+        <div class="topbar-info">
+          <span id="heading-text" data-testid="heading">Richtung –</span>
+          <span id="speed-text"></span>
+        </div>
+        <div class="topbar-count">
+          <strong id="count-text" data-testid="light-count">0 Laternen</strong>
+          <span id="pending-badge" class="badge warn" data-testid="pending-count" hidden></span>
+        </div>
+        <button id="settings-btn" class="icon-btn" type="button" aria-label="Einstellungen" data-testid="settings-btn">⚙︎</button>
+      </header>
+
+      <div id="banners" class="banners" aria-live="polite"></div>
+
+      <main class="map-wrap">
+        <div id="map" class="map" role="application" aria-label="Karte"></div>
+        <p id="map-notice" class="map-notice" role="status" data-testid="map-notice" hidden></p>
+        <button id="recenter-btn" class="recenter" type="button" aria-label="Auf Position zentrieren" data-testid="recenter">◎</button>
+        <div id="edit-bar" class="edit-bar" hidden>
+          <span>Marker ziehen</span>
+          <button id="edit-cancel" class="btn" type="button">Abbrechen</button>
+          <button id="edit-save" class="btn btn-primary" type="button" data-testid="move-save">Speichern</button>
+        </div>
+      </main>
+
+      <section id="capture" class="capture" aria-label="Erfassung">
+      </section>
+      <button id="gps-start" class="gps-start" type="button" data-testid="gps-start">GPS starten</button>
+
+      <nav class="actions" aria-label="Aktionen">
+        <button id="undo-btn" class="btn" type="button" data-testid="undo" disabled>Rückgängig</button>
+        <button id="review-btn" class="btn" type="button" data-testid="review-btn">Prüfen <span class="count badge warn"></span></button>
+        <button id="stats-btn" class="btn" type="button" data-testid="stats-btn">Statistik</button>
+        <button id="export-btn" class="btn" type="button" data-testid="export-btn">Export</button>
+      </nav>
+
+      <div id="toast" class="toast" role="status" aria-live="assertive" data-testid="toast" hidden></div>
+      <div id="sheet-root" class="sheet-root" hidden></div>
+      <noscript>Diese App benötigt JavaScript.</noscript>
+    </div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
