@@ -35,6 +35,15 @@ Icons neu erzeugen (optional, ohne Zusatzabhängigkeiten): `npm run icons`.
    - `assets/*` (Dateinamen mit Hash): lange Cache-Dauer möglich.
    - `manifest.webmanifest` mit MIME `application/manifest+json`.
 
+### Release per Git-Tag
+
+Ein Tag im Format `vX.Y.Z` startet `.github/workflows/release.yml`: `npm ci`, Unit-Tests, Build, dann wird der Inhalt von `dist/` als `streetlight-mapper-vX.Y.Z.zip` an ein automatisch erstelltes GitHub-Release gehängt (Release Notes aus den Commits generiert). Das ZIP enthält die Dateien direkt im Wurzelverzeichnis – einfach im Ziel-Webverzeichnis entpacken.
+
+```bash
+git tag v1.2.3
+git push origin v1.2.3
+```
+
 Der Service Worker precacht beim Build die **tatsächlich erzeugten** Dateien: Ein Vite-Plugin (`vite.config.js`) schreibt die Dateiliste und einen Inhalts-Hash in `dist/service-worker.js`. Ein neuer Build ergibt eine neue Cache-Version; alte App-Shell-Caches werden beim Aktivieren entfernt. Inventardaten im LocalStorage werden von Updates nie angefasst.
 
 GPS erfordert einen sicheren Kontext: HTTPS oder `localhost`. Im LAN über `http://192.168…` funktioniert GPS auf dem iPhone **nicht**.
