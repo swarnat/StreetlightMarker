@@ -1,6 +1,6 @@
 {
   "name": "streetlight-mapper",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "private": true,
   "description": "Mobile PWA zur Inventarisierung von Straßenlaternen (offline, LocalStorage, GeoJSON).",
   "type": "module",
