@@ -88,7 +88,7 @@ Alle Werte sind Startwerte und sollten nach einer Testfahrt kalibriert werden (z
 
 ### Laternentypen
 
-Typisierung ist anfangs **aus**; vorkonfiguriert sind „Normale Straßenlaterne“ (gelb, Glühbirne) und „Laterne mit Weihnachtsstern“ (rot, Stern). In den Einstellungen: Typisierung aktivieren, Standardtyp wählen, Typen anlegen, umbenennen, sortieren, färben, Symbol aus lokaler Liste wählen, deaktivieren (= archivieren). IDs sind unveränderlich. Benutzte Typen (auch nur in historischen Messungen) können nicht gelöscht, nur archiviert werden.
+Typisierung ist anfangs **an** (Abweichung von der Spezifikation, auf Wunsch: 2 Typen → 4 Buttons); vorkonfiguriert sind „Normale Straßenlaterne“ (gelb, Glühbirne) und „Laterne mit Weihnachtsstern“ (rot, Stern). In den Einstellungen: Typisierung aktivieren, Standardtyp wählen, Typen anlegen, umbenennen, sortieren, färben, Symbol aus lokaler Liste wählen, deaktivieren (= archivieren). IDs sind unveränderlich. Benutzte Typen (auch nur in historischen Messungen) können nicht gelöscht, nur archiviert werden.
 
 Buttons: ohne Typisierung 2 Buttons; ein aktiver Typ → 2 beschriftete Buttons; zwei Typen → 2×2-Raster; mehr → Typauswahl + 2 Richtungsbuttons. Beim Deaktivieren der Typisierung bleibt die Konfiguration erhalten und neue Erfassungen sind typfrei; vorhandene Typinformationen bleiben unverändert.
 

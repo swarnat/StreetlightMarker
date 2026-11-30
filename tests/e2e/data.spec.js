@@ -6,10 +6,10 @@ test('export full backup, clear inventory and restore via import', async ({ page
   await openApp(page);
   await startGps(page);
   const p = await drive(page);
-  await page.getByTestId('capture-right').click();
+  await page.getByTestId('capture-right-standard').click();
   await page.waitForTimeout(600);
   await drive(page, { from: offset(p, 0, 60), steps: 2 });
-  await page.getByTestId('capture-left').click();
+  await page.getByTestId('capture-left-standard').click();
   await expect(page.getByTestId('light-count')).toHaveText('2 Laternen');
 
   await page.getByTestId('export-btn').click();

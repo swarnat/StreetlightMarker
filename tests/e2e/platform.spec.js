@@ -30,7 +30,7 @@ test('missing map tiles: neutral map with notice, capturing still works', async 
   await startGps(page);
   await drive(page);
   await expect(page.getByTestId('map-notice')).toBeVisible();
-  await page.getByTestId('capture-left').click();
+  await page.getByTestId('capture-left-standard').click();
   await expect(lampMarkers(page)).toHaveCount(1);
 });
 

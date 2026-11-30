@@ -138,8 +138,8 @@ describe('Application capture flow', () => {
     ctx.app.setLightType(a, 'christmas_star');
     expect(ctx.repo.state.lights.find((l) => l.id === a).typeId).toBe('christmas_star');
     ctx.app.undo();
-    expect(ctx.repo.state.lights.find((l) => l.id === a).typeId).toBeNull();
-    ctx.app.mergeLights({ keepId: a, removeId: b, typeId: null, position: 'keep' });
+    expect(ctx.repo.state.lights.find((l) => l.id === a).typeId).toBe('standard');
+    ctx.app.mergeLights({ keepId: a, removeId: b, typeId: 'standard', position: 'keep' });
     expect(ctx.repo.state.lights).toHaveLength(1);
     expect(ctx.repo.state.lights[0].measurements).toHaveLength(2);
     ctx.app.undo();

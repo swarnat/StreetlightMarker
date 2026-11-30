@@ -27,10 +27,10 @@ for (const vp of viewports) {
     await openApp(page);
     await startGps(page);
     await drive(page);
-    const left = page.getByTestId('capture-left');
-    const right = page.getByTestId('capture-right');
-    await expect(left).toBeEnabled();
-    for (const b of [left, right]) {
+    const buttons = await page.locator('.capture-btn').all();
+    expect(buttons).toHaveLength(4);
+    await expect(buttons[0]).toBeEnabled();
+    for (const b of buttons) {
       await assertNotCovered(page, b);
       expect((await b.boundingBox()).height).toBeGreaterThanOrEqual(80);
     }
@@ -45,11 +45,17 @@ for (const vp of viewports) {
   });
 }
 
-test('typed layouts: 2 buttons untyped, 4 with two types, type chips with more than two', async ({ page }) => {
+test('typed layouts: 4 with two types (default), 2 untyped, type chips with more than two', async ({ page }) => {
   await openApp(page);
   await startGps(page);
   await drive(page);
+  await expect(page.locator('.capture-btn')).toHaveCount(4);
+
+  await page.getByTestId('settings-btn').click();
+  await page.getByTestId('types-enabled').uncheck();
+  await page.locator('.sheet-close').click();
   await expect(page.locator('.capture-btn')).toHaveCount(2);
+  await expect(page.getByTestId('capture-left')).toBeVisible();
 
   await page.getByTestId('settings-btn').click();
   await page.getByTestId('types-enabled').check();

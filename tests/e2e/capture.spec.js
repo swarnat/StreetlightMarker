@@ -25,7 +25,7 @@ test('capture, reload persistence, undo and marker editing', async ({ page }) =>
   await openApp(page);
   await startGps(page);
   await drive(page);
-  await page.getByTestId('capture-right').click();
+  await page.getByTestId('capture-right-standard').click();
   await expect(page.getByTestId('light-count')).toHaveText('1 Laterne');
   await expect(lampMarkers(page)).toHaveCount(1);
   await expect(page.getByTestId('toast')).toContainText('Neue Laterne');
@@ -55,7 +55,7 @@ test('capture, reload persistence, undo and marker editing', async ({ page }) =>
   await page.getByTestId('undo').click();
   await page.getByTestId('undo').click();
   const after = await page.evaluate(() => JSON.parse(localStorage.getItem('streetlight-mapper.state.v1')));
-  expect(after.lights[0].typeId).toBeNull();
+  expect(after.lights[0].typeId).toBe('standard');
   expect(after.revision).toBe(rev + 2);
 
   // move via drag in explicit edit mode
@@ -82,13 +82,13 @@ test('duplicate warning creates an open capture; capturing continues; review res
   await openApp(page);
   await startGps(page);
   const p = await drive(page);
-  await page.getByTestId('capture-right').click();
+  await page.getByTestId('capture-right-standard').click();
   await expect(page.getByTestId('light-count')).toHaveText('1 Laterne');
 
   // second capture 5 m further: inside the 8 m review radius, outside 3 m
   await page.waitForTimeout(600);
   await drive(page, { from: offset(p, 0, 5), steps: 1 });
-  await page.getByTestId('capture-right').click();
+  await page.getByTestId('capture-right-standard').click();
   await expect(page.getByTestId('toast')).toContainText('Zur Prüfung');
   await expect(page.getByTestId('pending-count')).toHaveText('1 offen');
   await expect(pendingMarkers(page)).toHaveCount(1);
@@ -97,7 +97,7 @@ test('duplicate warning creates an open capture; capturing continues; review res
   // further capture is possible while the review is open
   await page.waitForTimeout(600);
   await drive(page, { from: offset(p, 0, 80), steps: 2 });
-  await page.getByTestId('capture-left').click();
+  await page.getByTestId('capture-left-standard').click();
   await expect(page.getByTestId('light-count')).toHaveText('2 Laternen');
 
   // open capture survives reload
@@ -120,7 +120,7 @@ test('opposite-direction pass is assigned to the same lamp (no duplicate)', asyn
   // northbound, lamp on the left at 7 m
   await drive(page, { from: START, steps: 2 });
   const p = await page.evaluate(() => window.__slm.app.fix);
-  await page.getByTestId('capture-left').click();
+  await page.getByTestId('capture-left-standard').click();
   await expect(page.getByTestId('light-count')).toHaveText('1 Laterne');
   // southbound in the opposite lane (4 m west), same lamp on the right at 3 m
   await page.waitForTimeout(600);
@@ -128,7 +128,7 @@ test('opposite-direction pass is assigned to the same lamp (no duplicate)', asyn
   await drive(page, { from: offset(lane, 0, 20), bearing: 180, steps: 3, meters: 10 });
   await page.evaluate(() => window.__slm.app.fix);
   // last pushed fix is 0 m from `lane` → lamp at lane + 3 m west = original lamp
-  await page.getByTestId('capture-right').click();
+  await page.getByTestId('capture-right-standard').click();
   await expect(page.getByTestId('toast')).toContainText('zugeordnet');
   await expect(page.getByTestId('light-count')).toHaveText('1 Laterne');
 });
@@ -137,8 +137,8 @@ test('stale GPS blocks capturing with a reason', async ({ page }) => {
   await openApp(page);
   await startGps(page);
   await drive(page);
-  await expect(page.getByTestId('capture-left')).toBeEnabled();
-  await expect(page.getByTestId('capture-left')).toBeDisabled({ timeout: 6000 });
+  await expect(page.getByTestId('capture-left-standard')).toBeEnabled();
+  await expect(page.getByTestId('capture-left-standard')).toBeDisabled({ timeout: 6000 });
   await expect(page.getByTestId('capture-reason')).toContainText('veraltet');
 });
 
@@ -151,7 +151,7 @@ test('a failing storage commit changes neither counter nor confirmed markers', a
       throw new DOMException('full', 'QuotaExceededError');
     };
   });
-  await page.getByTestId('capture-right').click();
+  await page.getByTestId('capture-right-standard').click();
   await expect(page.getByTestId('toast')).toContainText('NICHT gespeichert');
   await expect(page.getByTestId('light-count')).toHaveText('0 Laternen');
   await expect(lampMarkers(page)).toHaveCount(0);

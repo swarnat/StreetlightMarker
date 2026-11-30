@@ -117,7 +117,7 @@ export function createDefaultSettings() {
     extrapolationEnabled: false,
     dedup: { nearMeters: 3, reviewMeters: 8 },
     typeClassification: {
-      enabled: false,
+      enabled: true,
       defaultTypeId: 'standard',
       types: DEFAULT_TYPES.map((t) => ({ ...t })),
     },

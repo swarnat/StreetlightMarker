@@ -12,10 +12,17 @@ const withTypes = (enabled, mutate = (t) => t) => {
 };
 
 describe('type configuration', () => {
-  it('is preconfigured but disabled initially', () => {
+  it('is preconfigured and enabled initially (2 types → 4 buttons)', () => {
     const s = createDefaultSettings();
-    expect(s.typeClassification.enabled).toBe(false);
+    expect(s.typeClassification.enabled).toBe(true);
     expect(s.typeClassification.types.map((t) => t.id)).toEqual(['standard', 'christmas_star']);
+    expect(captureLayout(s).mode).toBe('grid');
+    expect(resolveCaptureType(s, 'christmas_star')).toBe('christmas_star');
+  });
+
+  it('typing switched off → untyped capture', () => {
+    const s = createDefaultSettings();
+    s.typeClassification.enabled = false;
     expect(captureLayout(s).mode).toBe('untyped');
     expect(resolveCaptureType(s, 'christmas_star')).toBeNull();
   });
